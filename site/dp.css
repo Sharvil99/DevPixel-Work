@@ -41,7 +41,7 @@ html.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--eas
 html.js .rv.in{opacity:1;transform:none}
 
 /* ===== layout ===== */
-.show{margin-right:var(--chat);min-width:0;transition:margin-right .55s var(--ease2);overflow:hidden}
+.show{margin-right:var(--chat);min-width:0;transition:margin-right .55s var(--ease2);overflow:hidden;overflow:clip}   /* clip: the carousel sticks out sideways, and a clipped box can't be scrolled there by scrollIntoView */
 body.min .show{margin-right:0}
 .wrap{padding:0 56px;max-width:1160px;margin:0 auto}
 .sec{padding-top:160px}
@@ -198,6 +198,7 @@ footer nav{display:flex;flex-direction:column;gap:4px}
 footer a{text-decoration:none;transition:color .2s}
 footer a:hover{color:var(--text)}
 footer .fine{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+footer .fine-l{display:flex;gap:20px}
 
 /* ===== project page ===== */
 .pp-head{padding-top:48px}
@@ -352,6 +353,22 @@ body.min .chat{transform:translateX(100%)}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes b{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-2px)}}
 
+/* under an answer: copy and report (as on devpixel.com: white on a 2px gold outline), where to go next on the right */
+.acts{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px}
+.act-c,.act-r{display:inline-flex;align-items:center;justify-content:center;background:transparent;border:2px solid var(--gold);color:#fff;font:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .2s,transform .2s var(--ease)}
+.act-c{position:relative;width:34px;height:34px;padding:0;border-radius:50%;font-size:16px}
+.act-r{height:35px;padding:5px 12px;border-radius:24px;gap:8px;font-size:14px;font-weight:500;line-height:1}
+.act-r .ph{font-size:16px}
+.act-c:hover,.act-r:hover:not(:disabled){background:rgba(251,188,63,.1)}
+.act-c:active,.act-r:active:not(:disabled){transform:scale(.95)}
+.act-r:disabled{cursor:default;opacity:.65}
+.act-c[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;white-space:nowrap;font-size:11.5px;font-weight:400;color:var(--text);background:#161A23;border:1px solid var(--line2);padding:5px 9px;border-radius:8px;pointer-events:none;
+  box-shadow:var(--sh-1);opacity:0;transform:translate(-50%,3px);transition:opacity .2s,transform .2s var(--ease)}
+.act-c[data-tip]:hover::after{opacity:1;transform:translate(-50%,0);transition-delay:.3s}
+.acts-go{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.acts-go .chip{height:35px;padding:0 14px}
+
 /* follow-up strip, right above the input */
 .sugg{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 0;flex:none;transition:opacity .25s}
 .sugg:empty{display:none}
@@ -409,6 +426,234 @@ body.full .composer{padding-bottom:22px}
 body.full .m{font-size:15px}
 body.full .box textarea{font-size:15px;height:25px}
 
+/* =====================================================================
+   PHONES AND SMALL TABLETS (≤900px)
+   The summary can't sit beside the page. The page takes the full width and Pix.ai is docked at the
+   bottom as a bar, like a music app's mini player: when the reader stops, it says one line about what
+   they've stopped on (note in data.js). Tap or swipe it up and it opens as a sheet (body.sheet)
+   with the full summary and questions.
+   ===================================================================== */
+.m-only,.l-ctx,.l-up,.menu-btn,.menu{display:none}
+
+@media (max-width:900px){
+  .show{margin-right:0}
+  .wrap{padding:0 24px}
+  .sec{padding-top:112px}
+  .top .wrap{height:60px;position:relative}
+  /* menu: a short list of internal links (logins). Not meant to be prominent. */
+  .menu-btn{display:grid;place-items:center;margin:0 -9px 0 auto;width:42px;height:42px;border:0;border-radius:12px;background:none;color:var(--text2);font-size:22px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .menu-btn[aria-expanded="true"]{color:var(--text)}
+  .menu{display:grid;gap:2px;position:absolute;top:54px;right:14px;z-index:22;min-width:210px;padding:6px;border-radius:16px;background:#11151E;border:1px solid var(--line2);box-shadow:var(--sh-2);
+    opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .2s,transform .25s var(--ease),visibility 0s linear .25s}
+  .menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s var(--ease),visibility 0s}
+  .menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;border-radius:10px;font-size:15px;color:var(--text);text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .menu a:active{background:rgba(255,255,255,.06)}
+  .menu a .ph{font-size:15px;color:var(--text3)}
+  .h2{font-size:clamp(30px,6.6vw,44px)}
+
+  /* hero */
+  .hero{padding-top:40px}
+  .hero h1{font-size:clamp(42px,10.5vw,76px)}
+  .lede{font-size:16.5px;margin-top:20px}
+  .ctas{margin-top:30px;flex-wrap:wrap}
+  .btn[data-open-chat]{display:none}   /* the floating pill is the one way in */
+  .stage{margin-top:56px}
+  .sizer,.slide{width:80%}
+  .slide[data-pos="-1"]{transform:translateX(-107%) translateY(24px) scale(.84)}
+  .slide[data-pos="1"]{transform:translateX(7%) translateY(24px) scale(.84)}
+  .slide[data-pos="-2"],.slide[data-pos="2"]{opacity:0}
+  .car-ctl{width:100%;margin-top:28px}
+
+  /* sections */
+  .stats{gap:24px;margin-top:48px}
+  .stats b{font-size:42px}
+  .res-vis{margin-top:44px}
+  .row{padding-top:56px}
+  .kinds{grid-template-columns:minmax(0,1fr);gap:0;margin-top:44px}
+  .kinds>div{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+  .kinds>div:last-child{border-bottom:1px solid var(--line)}
+  .kinds .ic{grid-row:span 2;width:44px;height:44px;border-radius:13px;font-size:20px;align-self:center}
+  .kinds h5{margin:0;align-self:end}
+  .kinds p{margin:0;align-self:start}
+  .scale{margin-top:24px}
+  .specs{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:48px}
+  .spec{padding:16px 18px;border-radius:16px}
+  .step{min-height:250px;padding:28px 24px 24px}
+  .step .k{margin-top:36px}
+  .prompts{margin-top:36px;gap:8px}
+  .prompts .lbl{width:100%;margin:0 0 2px}
+  .close{margin-top:120px;padding:100px 0 100px}
+  .close h2{font-size:clamp(40px,9.5vw,68px)}
+  .close p{font-size:16.5px}
+  footer{padding-bottom:104px}   /* room for the docked bar */
+  footer .frow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+  footer .frow>:first-child{grid-column:1/-1}
+
+  /* project page */
+  .pp-head{padding-top:24px}
+  .pp-head h1{font-size:clamp(40px,9.5vw,68px)}
+  .pstats{gap:20px;margin-top:36px;padding-top:24px}
+  .pstats b{font-size:34px}
+  .viewer{padding-top:40px}
+  .vbar{flex-wrap:wrap}
+  .screen.live iframe{pointer-events:none}   /* a 1440px design at phone scale can't be used in place; open it full screen */
+  .d-only{display:none}.m-only{display:inline}
+  .pp-more{padding-top:88px}
+
+
+  /* Pix.ai as a sheet over the page */
+  .chat{--sh:calc(var(--vvh,100dvh) - 10px);
+    top:calc(var(--vvt,0px) + var(--vvh,100dvh) - var(--shd,var(--sh)));bottom:auto;height:var(--shd,var(--sh));width:100%;border-left:0;border-radius:22px 22px 0 0;
+    box-shadow:0 -1px 0 rgba(255,255,255,.06),0 -24px 60px -20px rgba(0,0,0,.9);transform:translateY(calc(100% + 30px));transition:transform .5s var(--ease2)}
+  body.half .chat{--sh:calc(var(--vvh,100dvh) * .75)}   /* the quick look: a fixed three quarters, so it never feels squeezed */
+  .chat.anim{transition:transform .5s var(--ease2),top .5s var(--ease2),height .5s var(--ease2)}
+  .chat::before{border-radius:inherit}
+  body.sheet .chat{transform:translateY(var(--dy,0px))}
+  .chat.drag{transition:none}
+  body.sheet{overflow:hidden}
+  body::after{content:"";position:fixed;inset:0;z-index:19;background:rgba(2,3,6,.62);opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+  body.sheet::after{opacity:1;pointer-events:auto}
+  body.sheet.half::after{opacity:.6}   /* the quick look keeps the page readable above it */
+
+  /* the quick look: the summary gets all the room (no empty thread), questions in one sideways row,
+     a one-line field (typing goes full height) */
+  body.half .ctx:not(.has-chat){flex:1 1 auto}
+  body.half .ctx:not(.has-chat) ~ .thread{display:none}
+  body.half .sugg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  body.half .sugg::-webkit-scrollbar{display:none}
+  body.half .sugg .chip{flex:none;white-space:nowrap}
+  body.half .bar2,body.half .foot-note{display:none}
+  body.half .box{padding:15px 18px}
+  .chat-in{max-width:680px}
+  /* room to breathe: wider margins, bigger type, fewer rows */
+  .ch-h{height:74px;padding:10px 14px 0 24px;gap:14px;touch-action:none;cursor:grab}
+  .ch-h::after{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:99px;background:rgba(255,255,255,.16)}
+  .ch-logo{width:22px}
+  .ch-h .t b{font-size:15.5px}
+  .ch-h .t{min-width:0}
+  .ch-h .t span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #fullBtn{display:none}
+  .ib{width:42px;height:42px;font-size:19px}
+  .ib[data-tip]::after,.act-c[data-tip]::after{display:none}
+  /* no page progress or "Now reading" row: the bar already says where you are */
+  .prog,.ctx-top>span{display:none}
+  .ctx-top{position:absolute;top:6px;right:0;height:auto;z-index:1}
+  .ctx-top + .body,.ctx.compact .ctx-top + .body{margin-top:0}
+  .ctx.has-chat .body>:first-child{padding-right:34px}   /* clear of the fold caret */
+  .ctx{margin:0 24px;padding:10px 0 26px;max-height:46vh}
+  .ctx:not(.has-chat){flex:0 1 auto;max-height:none;min-height:0;   /* before any chat, the summary can use the whole sheet */
+    -webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+  .ctx.compact{padding:12px 0 18px}
+  .ctx .lvl,.ctx .crumb{font-size:12.5px;margin-bottom:10px}
+  .ctx h4{font-size:22px;margin-bottom:10px;letter-spacing:-.025em;line-height:1.25}
+  .ctx.compact h4{font-size:16px}
+  .ctx .ptag{font-size:13px;margin:-4px 0 16px}
+  .ctx p{font-size:15px;line-height:1.75}
+  .pfacts{margin-top:22px;padding-top:18px}
+  .pfacts b{font-size:21px}
+  .pfacts span{font-size:12px;margin-top:4px}
+  .openp{margin:2px 0 22px;height:44px;padding:0 19px 0 21px;font-size:14.5px;align-self:flex-start}
+  /* a project's main action sits under its name, so the quick look never hides it */
+  .ctx .body{display:flex;flex-direction:column}
+  .ctx .body>*{order:2}
+  .ctx .body>.crumb,.ctx .body>.lvl:first-child,.ctx .body>h4{order:0}
+  .ctx .body>.ptag,.ctx .body>.openp{order:1}
+  .plist{margin:20px -10px 0;gap:4px}
+  .pitem{padding:12px 10px}
+  .pitem b{font-size:15px}
+  .pitem small{font-size:12.5px}
+  .look{gap:16px;margin-top:14px}
+  .look li{font-size:14.5px;grid-template-columns:22px 1fr;gap:12px}
+  .look li::before{width:22px;height:22px;font-size:11px}
+  .empty{display:none}   /* the questions above the input already say "ask me" */
+  .thread{padding:26px 24px 16px;gap:26px}
+  .m{font-size:15.5px;line-height:1.75}
+  .m.me{padding:11px 17px}
+  .m.ai{grid-template-columns:18px 1fr;gap:14px}
+  .sugg{padding:16px 24px 0;gap:8px}
+  .chip{font-size:13.5px;padding:10px 16px}
+  .box{padding:14px 12px 10px 18px;border-radius:24px}
+  .box textarea{font-size:16px;height:26px}   /* 16px stops iOS zooming in on focus */
+  .composer{padding:14px 20px max(18px,env(safe-area-inset-bottom))}
+
+  /* the docked bar: always there while the sheet is closed */
+  .launch{top:auto;bottom:max(12px,calc(env(safe-area-inset-bottom) + 6px));left:12px;right:12px;width:auto;max-width:min(560px,calc(100vw - 24px));margin:0 auto;border-radius:20px;
+    opacity:1;transform:none;pointer-events:auto;animation:none;touch-action:none;-webkit-tap-highlight-color:transparent;
+    transition:opacity .4s var(--ease),transform .55s var(--ease2),max-width .5s var(--ease2)}
+  .launch:active{transform:scale(.985);transition-duration:.15s}
+  body.sheet .launch{opacity:0;transform:translateY(16px) scale(.98);pointer-events:none}
+  .l-in{height:62px;padding:0 16px 0 18px;gap:14px;overflow:hidden;transition:height .5s var(--ease2),background .35s}
+  .l-logo{width:20px}
+  .l-t{display:block;position:absolute;left:52px;top:50%;margin-top:-10px;line-height:20px;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .2s}
+  .l-ctx{display:grid;flex:1;min-width:0;gap:1px;transition:opacity .25s .12s,transform .3s var(--ease) .12s}
+  .l-ctx.swap{opacity:0;transform:translateY(5px);transition-delay:0s}
+  .l-up{transition:opacity .25s .12s}
+  /* while the page moves: a small "Ask Pix.ai" pill */
+  body.moving .launch{max-width:146px}
+  body.moving .l-in{height:46px}
+  body.moving .l-t{opacity:1;transition-delay:.15s}
+  body.moving .l-ctx,body.moving .l-up{opacity:0;transition-delay:0s}
+  /* still at rest; one pass of gold light when there's a new line */
+  .l-rim,.l-bloom{opacity:0}
+  .launch.fresh{animation:beam 1.8s cubic-bezier(.45,.05,.25,1) .3s 1 both}
+  .launch.fresh .l-rim{animation:glint 1.8s ease .3s 1 both}
+  .launch.fresh .l-bloom{animation:glintB 1.8s ease .3s 1 both}
+  .l-ctx small,.l-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .l-ctx small{font-size:12px;line-height:1.35;color:var(--text2)}
+  .l-ctx small b{font-weight:500;color:var(--gold)}
+  #lName:not(:empty)::before{content:" · "}
+  .l-note{font-size:14px;font-weight:500;line-height:1.4;letter-spacing:-.005em;color:var(--text)}
+  .l-up{display:block;font-size:16px;color:var(--text3)}
+}
+
+@keyframes glint{0%,100%{opacity:0}25%,70%{opacity:1}}
+@keyframes glintB{0%,100%{opacity:0}25%,70%{opacity:.5}}
+
+/* phones: one column */
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .sec{padding-top:96px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:28px 20px;margin-top:40px}
+  .stats b{font-size:38px}
+  .row{padding-top:48px}
+  .c2,.c3{grid-template-columns:minmax(0,1fr)}
+  .cgrid{gap:16px}
+  .card{border-radius:22px}
+  .wk,.wk-new{padding:22px 0 0 22px}
+  .wk-h{padding-right:18px}
+  .wk h3,.wk-new h3{font-size:21px}
+  .wk .screen,.ghost{margin-top:22px}
+  .ghost-b{min-height:150px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+  .step{min-height:0;padding:24px 22px 22px}
+  .step .k{margin-top:22px}
+  .step ul{margin-top:0;padding-top:16px}
+  .ask{font-size:13.5px;padding:10px 16px}
+  .spec b{font-size:15.5px}
+  .close{margin-top:100px;padding:84px 0 92px}
+  footer .frow{grid-template-columns:minmax(0,1fr);gap:20px}
+  footer .fine{flex-direction:column;gap:4px}
+  footer .fine-l{flex-wrap:wrap;gap:4px 16px}
+  .pstats{gap:14px}
+  .pstats b{font-size:26px}
+  .pstats span{font-size:12.5px}
+  .sizer,.slide{width:84%}
+  .slide[data-pos="-1"]{transform:translateX(-104%) translateY(18px) scale(.86)}
+  .slide[data-pos="1"]{transform:translateX(4%) translateY(18px) scale(.86)}
+}
+
+/* touch screens: no hover lifts left stuck after a tap */
+@media (hover:none){
+  .wk:not(.active):hover,.step:hover,.spec:hover,.allwork:hover{transform:none;box-shadow:var(--hi);border-color:var(--line)}
+  .wk-new:hover{transform:none;border-color:var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 70%)}
+  .wk.active:hover{transform:none}
+  .wk:hover .screen,.wk-new:hover .ghost{transform:none}
+  .wk:not(.active):hover .wk-ic,.wk-new:hover .wk-ic{background:rgba(255,255,255,.04);border-color:var(--line2);color:var(--text2);transform:none}
+  .slide[data-pos="-1"]:hover,.slide[data-pos="1"]:hover{filter:brightness(.42) saturate(.6)}
+  .ib:hover{background:none;color:var(--text3)}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .m,.show,.chat,.launch,.slide,.card,.wk .screen{animation:none;transition:none}
@@ -416,5 +661,7 @@ body.full .box textarea{font-size:15px;height:25px}
   .dots button.on::after{animation:none;transform:scaleX(1)}
   .ch-h .t span i::after{animation:none}
   .l-rim,.l-bloom{background:rgba(251,188,63,.28)}
+  .launch.fresh,.launch.fresh .l-rim,.launch.fresh .l-bloom{animation:none}
+  .l-in,.l-t,.l-ctx,.l-up{transition:none}
   .l-bloom{opacity:.25}
 }

@@ -14,14 +14,16 @@
 <body>
 
 <div class="show">
-  <header class="top"><div class="wrap"><a class="mark" href="#top"><img src="work/assets/Logo%20Final.svg" alt="">DevPixel</a></div></header>
+  <header class="top"><div class="wrap"><a class="mark" href="#top"><img src="work/assets/Logo%20Final.svg" alt="">DevPixel</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i class="ph ph-list"></i></button>
+    <nav class="menu" id="menu" aria-label="Logins"><a href="#">Client login<i class="ph ph-arrow-up-right"></i></a><a href="#">Admin login<i class="ph ph-arrow-up-right"></i></a></nav></div></header>
 
   <div class="wrap">
     <!-- HERO -->
     <section class="hero" id="top" data-topic="hero">
       <h1 class="x"><span class="w">AI you can check</span> <span class="grad">the work of.</span></h1>
       <p class="lede">We research knowledge retrieval accuracy and reasoning model safety, then design the products that put it in people's hands.</p>
-      <div class="ctas"><a class="btn btn-g" href="#work">See our work</a><button class="btn btn-o" data-open-chat>Ask Pixie</button></div>
+      <div class="ctas"><a class="btn btn-g" href="#work">See our work</a><button class="btn btn-o" data-open-chat>Ask Pix.ai</button></div>
       <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Our work">
         <div class="track" id="track"><div class="sizer"><div class="bar"></div><div class="vp"></div></div></div>
         <div class="car-ctl"><div class="car-cap" id="carCap" aria-live="polite"></div></div>
@@ -142,23 +144,23 @@
       <div class="eyebrow rv">Contact</div>
       <h2 class="x"><span class="w">Tell us what</span> <span class="grad">needs answering.</span></h2>
       <p>info@devpixel.com · +91 94922 49890</p>
-      <div class="ctas"><a class="btn btn-g" href="mailto:info@devpixel.com">Write to us</a><button class="btn btn-o" data-open-chat>Ask Pixie</button></div>
+      <div class="ctas"><a class="btn btn-g" href="mailto:info@devpixel.com">Write to us</a><button class="btn btn-o" data-open-chat>Ask Pix.ai</button></div>
     </div>
   </section>
   <footer><div class="wrap">
     <div class="frow">
       <div><a class="mark" href="#top"><img src="work/assets/Logo%20Final.svg" alt="">DevPixel</a></div>
       <div><b>Office</b>DevPixel Private Limited, 10th Floor, Kapil Towers, ISB Road, Nanakramguda, Hyderabad 500032, India</div>
-      <div><b>Company</b><nav><a href="#">Privacy policy</a><a href="#">Client portal</a></nav></div>
+      <div><b>Company</b><nav><a href="#">Privacy policy</a><a href="#">Client login</a><a href="#">Admin login</a></nav></div>
     </div>
     <div class="fine"><span>© 2026 DevPixel Private Limited</span><span>info@devpixel.com</span></div>
   </div></footer>
 </div>
 
-<aside class="chat" aria-label="Pixie, the DevPixel assistant">
+<aside class="chat" aria-label="Pix.ai, the DevPixel assistant">
   <div class="ch-h">
     <img class="ch-logo" src="work/assets/Logo%20Final.svg" alt="">
-    <div class="t"><b>Pixie</b><span><i></i>Reading along with you</span></div>
+    <div class="t"><b>Pix.ai</b><span><i></i>Reading along with you</span></div>
     <div class="tools">
       <button class="ib" id="newChat" data-tip="New chat" aria-label="New chat"><i class="ph ph-note-pencil"></i></button>
       <button class="ib" id="fullBtn" data-tip="Full screen" aria-label="Full screen"><i class="ph ph-arrows-out-simple"></i></button>
@@ -179,9 +181,9 @@
 
   <div class="composer">
     <form class="box" id="f">
-      <textarea id="q" rows="1" placeholder="Ask about our research, work or services…"></textarea>
+      <textarea id="q" rows="1" placeholder="Ask about our research, work or services…" data-short="Ask about our work…"></textarea>
       <div class="bar2">
-        <span class="pctx" title="Pixie knows what you're looking at"><i class="ph ph-eye"></i><span id="pctx">Welcome</span></span>
+        <span class="pctx" title="Pix.ai knows what you're looking at"><i class="ph ph-eye"></i><span id="pctx">Welcome</span></span>
         <button class="send" id="send" aria-label="Send" disabled><i class="ph-bold ph-arrow-up"></i></button>
       </div>
     </form>
@@ -190,11 +192,13 @@
   </div>
 </aside>
 
-<button class="launch" id="launch" aria-label="Open Pixie">
+<button class="launch" id="launch" aria-label="Open Pix.ai">
   <span class="l-bloom" aria-hidden="true"></span>
   <span class="l-in">
     <img class="l-logo" src="work/assets/Logo%20Final.svg" alt="">
-    <span class="l-t">Ask Pixie</span>
+    <span class="l-t">Ask Pix.ai</span>
+    <span class="l-ctx" id="lCtx"><small><b>Pix.ai</b><span id="lName"></span></small><span class="l-note" id="lNote"></span></span>
+    <i class="ph ph-caret-up l-up" aria-hidden="true"></i>
   </span>
   <span class="l-rim" aria-hidden="true"></span>
 </button>
@@ -207,13 +211,13 @@
    Project (click a card or list item) -> explained here, card highlighted, link to its project page.
    Follow-ups always sit in the strip above the input. */
 const SECTIONS={
- hero:{name:'Welcome',say:`I'm Pixie. I'll follow along as you scroll and explain what you're looking at. The designs below are live: swipe through them, or tap one and I'll tell you about it.`,acts:[['What does DevPixel actually do?','q:about'],['Show me the work','go:work'],['I have a project in mind','go:contact']]},
- research:{name:'Research',say:`The core of the company. Two problems: <b>retrieval accuracy</b> (ranking evidence by authority, resolving conflicts between sources, citing every claim) and <b>reasoning safety</b> (confidence thresholds, escalation to human experts, a full trace of every answer).`,acts:[['How do you measure accuracy?','q:accuracy'],['When does the AI refuse to answer?','q:refuse'],['See it in a product','go:r-ai']]},
- debugger:{name:'Research · Query debugger',say:`A real trace from AskERISA. One answer, taken apart: how the question was rewritten, which 8 sources were considered, why 6 were discarded, and how long each of the 12 stages took.`,acts:[['Why were 6 sources thrown out?','q:discard'],['Open AskERISA','p:askerisa']]},
- work:{name:'Selected work',say:`Products from our research and our design studio, Pixel, grouped by kind. Pick a group, or tap any project on the page and I'll walk you through it.`,acts:[['AI products','go:r-ai'],['Platforms','go:r-platforms'],['Websites','go:r-web']]},
- studio:{name:'Pixel studio',say:`Pixel is our UI/UX practice. Every project above came from the same team, from data-dense dashboards to expressive launch pages.`,acts:[['Can I hire Pixel just for design?','q:pixel'],['How does an engagement work?','go:consulting']]},
- consulting:{name:'Consulting',say:`Limited engagements with commercial teams; most of our work is with academia, think tanks and government. <b>Assess</b> audits your sources and measures how often today's answers are right. <b>Build</b> designs retrieval, guardrails and interface together. <b>Govern</b> keeps it honest with monitoring and red-teaming your oversight board can read.`,acts:[['What does an assessment cost?','q:cost'],['How long until we see results?','q:timeline'],['Start a conversation','go:contact']]},
- contact:{name:'Contact',say:`Tell me in a sentence what you're working on and I'll pass it to the right person, or email <b>info@devpixel.com</b>.`,acts:[['Help me write my first message','q:draft'],['Back to top','go:top']]}
+ hero:{name:'Welcome',note:`Tap any design and I'll explain it.`,say:`I'm Pix.ai. I'll follow along as you scroll and explain what you're looking at. The designs below are live: swipe through them, or tap one and I'll tell you about it.`,acts:[['What does DevPixel actually do?','q:about'],['Show me the work','go:work'],['I have a project in mind','go:contact']]},
+ research:{name:'Research',note:`Right source, or no answer at all.`,say:`The core of the company. Two problems: <b>retrieval accuracy</b> (ranking evidence by authority, resolving conflicts between sources, citing every claim) and <b>reasoning safety</b> (confidence thresholds, escalation to human experts, a full trace of every answer).`,acts:[['How do you measure accuracy?','q:accuracy'],['When does the AI refuse to answer?','q:refuse'],['See it in a product','go:r-ai']]},
+ debugger:{name:'Research · Query debugger',note:`8 sources considered, 6 thrown out.`,say:`A real trace from AskERISA. One answer, taken apart: how the question was rewritten, which 8 sources were considered, why 6 were discarded, and how long each of the 12 stages took.`,acts:[['Why were 6 sources thrown out?','q:discard'],['Open AskERISA','p:askerisa']]},
+ work:{name:'Selected work',note:`Live designs, grouped by kind.`,say:`Products from our research and our design studio, Pixel, grouped by kind. Pick a group, or tap any project on the page and I'll walk you through it.`,acts:[['AI products','go:r-ai'],['Platforms','go:r-platforms'],['Websites','go:r-web']]},
+ studio:{name:'Pixel studio',note:`The team behind every project.`,say:`Pixel is our UI/UX practice. Every project above came from the same team, from data-dense dashboards to expressive launch pages.`,acts:[['Can I hire Pixel just for design?','q:pixel'],['How does an engagement work?','go:consulting']]},
+ consulting:{name:'Consulting',note:`Most start with a 3-week assessment.`,say:`Limited engagements with commercial teams; most of our work is with academia, think tanks and government. <b>Assess</b> audits your sources and measures how often today's answers are right. <b>Build</b> designs retrieval, guardrails and interface together. <b>Govern</b> keeps it honest with monitoring and red-teaming your oversight board can read.`,acts:[['What does an assessment cost?','q:cost'],['How long until we see results?','q:timeline'],['Start a conversation','go:contact']]},
+ contact:{name:'Contact',note:`Tell me what you're building.`,say:`Tell me in a sentence what you're working on and I'll pass it to the right person, or email <b>info@devpixel.com</b>.`,acts:[['Help me write my first message','q:draft'],['Back to top','go:top']]}
 };
 const order=['hero','research','work','studio','consulting','contact'];
 const NAMES=['Welcome','Research','Work','Studio','Consulting','Contact'];
@@ -228,17 +232,18 @@ const projectView=id=>{const p=P[id]; return [`<button class="crumb" data-a="bac
   <a class="openp" href="project.html?p=${id}">Open project page${ARROW}</a>`,p.qs];};
 const show=([h,a])=>render(h,a);
 
-function meta(k,label){const idx=order.indexOf(parentOf(k));
+function meta(k,label,note){const idx=order.indexOf(parentOf(k)), s=SECTIONS[k]||ROWS[k];
   $('step').textContent=`${String(idx+1).padStart(2,'0')} / 06`;
   document.querySelectorAll('#prog button').forEach((b,n)=>b.classList.toggle('on',n<=idx));
   document.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',r.id===k));
-  $('pctx').textContent=label||(SECTIONS[k]||ROWS[k]).name;}
+  $('pctx').textContent=label||s.name; bar(label||s.name,note||s.note);}
 function highlight(id){document.querySelectorAll('.wk').forEach(w=>w.classList.toggle('active',w.dataset.p===id));}
 
 let current=null, proj=null;
 function say(k){ if(k===current) return; current=k; proj=null; highlight(null); meta(k); show(ROWS[k]?rowView(k):sectionView(k)); }
-function openProject(id,fromPage){const p=P[id]; setMin(false); setCompact(false); proj=id; current=p.row; meta(p.row,p.name); highlight(id); show(projectView(id));
-  if(!fromPage){const card=document.querySelector(`.wk[data-p="${id}"]`); const r=card.getBoundingClientRect(); if(r.top<60||r.bottom>innerHeight) card.scrollIntoView({behavior:'smooth',block:'center'});}}
+function openProject(id,fromPage,el){const p=P[id]; setMin(false,'half'); setCompact(false); proj=id; current=p.row; meta(p.row,p.name,p.note); highlight(id); show(projectView(id));
+  if(!fromPage){const card=document.querySelector(`.wk[data-p="${id}"]`); const r=card.getBoundingClientRect(); if(r.top<60||r.bottom>innerHeight) card.scrollIntoView({behavior:'smooth',block:'center'});}
+  else if(el&&isPhone()) window.scrollTo({top:el.getBoundingClientRect().top+scrollY-14,behavior:'smooth'});}   /* phones: the card stays in view above the quick look */
 function back(){const r=P[proj].row; proj=null; highlight(null); meta(r); show(rowView(r));}
 const scrollTo=id=>{const el=$(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});};
 
@@ -249,10 +254,10 @@ window.DP={
 };
 
 $('prog').innerHTML=order.map((k,n)=>`<button data-go="${k==='hero'?'top':k}" data-tip="${NAMES[n]}" aria-label="Go to ${NAMES[n]}"></button>`).join('');
-$('prog').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) scrollTo(b.dataset.go);});
-document.querySelector('.show').addEventListener('click',e=>{const card=e.target.closest('.wk'); if(card) openProject(card.dataset.p,true);});
+$('prog').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) closeThen(()=>scrollTo(b.dataset.go));});
+document.querySelector('.show').addEventListener('click',e=>{const card=e.target.closest('.wk'); if(card) openProject(card.dataset.p,true,card);});
 /* "Your project here": the assistant asks what they're building */
-document.querySelector('[data-pitch]').addEventListener('click',()=>{setMin(false);
+document.querySelector('[data-pitch]').addEventListener('click',()=>{setMin(false,'full');
   const last=thread.lastElementChild; if(!(last&&last.dataset.pitch)){aiMsg(`Tell me in a sentence what you're building: who it's for and what it needs to do. I'll pass it to the right person on the team.`,[['Help me write my first message','q:draft']]); thread.lastElementChild.dataset.pitch='1';}
   setTimeout(()=>q.focus(),300);});
 
@@ -267,7 +272,8 @@ function check(){raf=null;const line=innerHeight*0.45;let best=null,bd=1e9;
     if(d<bd){bd=d;best=el;}});
   if(best) say(best.dataset.topic);}
 let stop=null;
-addEventListener('scroll',()=>{clearTimeout(stop); stop=setTimeout(()=>{if(!raf) raf=requestAnimationFrame(check);},250);},{passive:true});
+addEventListener('scroll',()=>{if(sheetOpen()) return; /* the page moving under an open sheet shouldn't change what Pix.ai shows */
+  clearTimeout(stop); stop=setTimeout(()=>{if(!raf) raf=requestAnimationFrame(check);},250);},{passive:true});
 
 /* ===== hero carousel: auto-advances (keeps running on hover), dots/click/swipe/drag/trackpad.
    Clicking a slide holds it there; dots, swipes, keys or scrolling away start it again. ===== */

@@ -1,17 +1,18 @@
 /* DevPixel site content, shared by devpixel-redesign-2027.html and project.html.
+   note: the one line Pix.ai's docked bar says on phones when the reader stops here.
    Follow-ups use q:<key> (answered from QA), go:<id> (go to a part of the site) or p:<id> (a project). */
 
 const ROWS={
- 'r-ai':{name:'AI products',say:`Two products built on our retrieval research. Both answer only from a trusted set of sources and show where every answer came from: one for retirement law, one for procurement.`,items:['askerisa','vault'],
+ 'r-ai':{name:'AI products',note:`Both cite every answer they give.`,say:`Two products built on our retrieval research. Both answer only from a trusted set of sources and show where every answer came from: one for retirement law, one for procurement.`,items:['askerisa','vault'],
    qs:[['How are these two different?','q:aidiff'],['Could this work on our own documents?','q:owndocs']]},
- 'r-platforms':{name:'Platforms',say:`Signed-in software people use every day: one for the admin keeping a bank's training on track, one for the learner working through their courses.`,items:['dashboard','portal'],
+ 'r-platforms':{name:'Platforms',note:`One for admins, one for learners.`,say:`Signed-in software people use every day: one for the admin keeping a bank's training on track, one for the learner working through their courses.`,items:['dashboard','portal'],
    qs:[['Who is each one built for?','q:platwho'],['How does the AI coach in Kiln work?','q:coach']]},
- 'r-web':{name:'Websites',say:`Public pages that have to win someone over, so they lean expressive: a certification people apply for, a gym app launch and a conference.`,items:['cert','iron','signal'],
+ 'r-web':{name:'Websites',note:`Pages built to win people over.`,say:`Public pages that have to win someone over, so they lean expressive: a certification people apply for, a gym app launch and a conference.`,items:['cert','iron','signal'],
    qs:[['Did you design the app as well as the site?','q:appandsite'],['Why does Signal look so different?','q:signalstyle']]}
 };
 
 const P={
- askerisa:{name:'AskERISA',tag:'Legal AI · American Retirement Association',row:'r-ai',
+ askerisa:{name:'AskERISA',note:`Cites every claim, escalates the rest.`,tag:'Legal AI · American Retirement Association',row:'r-ai',
    say:`Answers retirement-law questions using only the ERISA corpus. Every claim is cited, and low-confidence questions go to a human expert. The admin console tracks answer quality and expert review.`,
    facts:[['14,842','questions last week'],['94%','fully cited'],['1.9%','sent to an expert']],
    qs:[['How does the expert hand-off work?','q:escalation'],['What happens when sources disagree?','q:conflict']],
@@ -25,14 +26,14 @@ const P={
        `<b>How the question was understood</b>: the question as asked, and how it was rewritten before searching.`,
        `<b>Evidence considered</b>: every source that was looked at, and the reason each discarded one was dropped.`,
        `<b>Execution timeline</b>: how long each stage took, so slow steps stand out.`]}]},
- vault:{name:'Vendor Vault',tag:'Procurement · AI search',row:'r-ai',
+ vault:{name:'Vendor Vault',note:`Picks vendors on delivery record.`,tag:'Procurement · AI search',row:'r-ai',
    say:`Ask for a vendor in plain language, compare them on real delivery history, and shortlist in one place. It explains why it recommends the safest pick.`,
    qs:[['Where does the delivery history come from?','q:vaultdata'],['How does it choose the safest vendor?','q:safest']],
    screens:[{label:'Vendor directory',src:'work/vendor-vault.html',url:'vendorvault.app/directory',look:[
        `<b>The search bar</b> takes a whole request, like injection moulding vendors near Hyderabad who can deliver in under three weeks.`,
        `<b>Each vendor card</b> leads with delivery record, so you compare track record rather than sales pitch.`,
        `<b>Compare</b> lines up the vendors you pick side by side before you shortlist.`]}]},
- dashboard:{name:'Ashgrove Academy',tag:'Banking · Admin dashboard',row:'r-platforms',
+ dashboard:{name:'Ashgrove Academy',note:`Who needs attention today, up top.`,tag:'Banking · Admin dashboard',row:'r-platforms',
    say:`Compliance training for a bank. The design question was simple: <b>who needs attention today?</b> So past-due people and deadlines sit above the charts.`,
    facts:[['1,284','staff'],['42','branches']],
    qs:[['Why put "needs attention" above the charts?','q:chartsbottom'],['Do you design other dashboards?','q:dashboards']],
@@ -40,21 +41,21 @@ const P={
        `<b>Needs attention and Coming up</b> answer "who do I chase today?" before anything else.`,
        `<b>Mandatory completion by business line</b> shows where the bank is behind on required training.`,
        `<b>Branches and operations centres</b> break it down by location, across all 42 branches.`]}]},
- portal:{name:'Kiln',tag:'Learning · Member portal',row:'r-platforms',
+ portal:{name:'Kiln',note:`What to do next, plus an AI coach.`,tag:'Learning · Member portal',row:'r-platforms',
    say:`A signed-in home for learners: what to continue, where they are in a certification, and an AI coach that knows their coursework.`,
    qs:[['How does the AI coach know my coursework?','q:coach'],['What does the certification path show?','q:certpath']],
    screens:[{label:'Learner home',src:'work/learner-portal.html',url:'kiln.learn/home',look:[
        `<b>The current course</b> sits first, with what's up next in the module.`,
        `<b>Your certification path</b> shows four stages, from Foundations to Certified educator, with the current one marked.`,
        `<b>Picked for you</b> and <b>Live sessions</b> fill the rest, so the page answers "what should I do this week?"`]}]},
- cert:{name:'Skyline',tag:'Credentials · Certification',row:'r-web',
+ cert:{name:'Skyline',note:`Built around three pilot questions.`,tag:'Credentials · Certification',row:'r-web',
    say:`A certification page for commercial drone pilots. It answers the three questions people actually have: am I eligible, what does it take, and can a client verify it?`,
    qs:[['How can a client verify a pilot?','q:verify'],['What are the steps to certify?','q:steps']],
    screens:[{label:'Certification page',src:'work/certification.html',url:'skyline.org/commercial-drone-pilot',look:[
        `<b>How you'll earn it</b> lays out five steps, from checking eligibility to getting the credential.`,
        `<b>Quick eligibility check</b> lets a pilot find out in seconds whether they can apply.`,
        `<b>Every pilot, verifiable in seconds</b> is the part for clients hiring a certified pilot.`]}]},
- iron:{name:'Iron Temple',tag:'Fitness · Mobile app & launch',row:'r-web',
+ iron:{name:'Iron Temple',note:`AI drafts the plan, a coach approves.`,tag:'Fitness · Mobile app & launch',row:'r-web',
    say:`A gym training app where AI drafts the plan and a real coach approves it, with live help on the gym floor. The launch site plays the app's own screens live.`,
    facts:[['140+','gyms'],['14','languages']],
    qs:[['Are those real app screens?','q:ironscreens'],['How do coaches approve plans?','q:coachapprove']],
@@ -62,7 +63,7 @@ const P={
        `<b>The three phones</b> run the real app: a workout in progress, the home screen and coach chat.`,
        `<b>How coaching works</b> explains the split: AI does the maths, coaches make the call.`,
        `<b>Plans</b> is a comparison table, so choosing a tier takes one look.`]}]},
- signal:{name:'Signal 27',tag:'Education · Conference site',row:'r-web',
+ signal:{name:'Signal 27',note:`Plans your days, flags clashes.`,tag:'Education · Conference site',row:'r-web',
    say:`A conference site with a poster-loud identity, and a programme planner that flags clashes between sessions.`,
    facts:[['3','days'],['140','sessions'],['4,000','people']],
    qs:[['How does the clash warning work?','q:clash'],['Why the poster style?','q:signalstyle']],

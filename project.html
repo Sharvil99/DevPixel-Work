@@ -14,7 +14,9 @@
 <body>
 
 <div class="show">
-  <header class="top"><div class="wrap"><a class="mark" href="devpixel-redesign-2027.html"><img src="work/assets/Logo%20Final.svg" alt="">DevPixel</a></div></header>
+  <header class="top"><div class="wrap"><a class="mark" href="devpixel-redesign-2027.html"><img src="work/assets/Logo%20Final.svg" alt="">DevPixel</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i class="ph ph-list"></i></button>
+    <nav class="menu" id="menu" aria-label="Logins"><a href="#">Client login<i class="ph ph-arrow-up-right"></i></a><a href="#">Admin login<i class="ph ph-arrow-up-right"></i></a></nav></div></header>
 
   <div class="wrap">
     <section id="top" data-topic="project">
@@ -27,7 +29,7 @@
       <div class="viewer">
         <div class="vbar"><span class="vtabs" id="tabs"></span><a class="vopen" id="vopen" href="#" target="_blank" rel="noopener">Open full screen<i class="ph ph-arrow-up-right"></i></a></div>
         <div class="screen live"><div class="bar"><i></i><i></i><i></i><span id="vurl"></span></div><div class="vp"><iframe id="vframe" title="Live design"></iframe></div></div>
-        <div class="vhint">This is the live design. Scroll and click inside it.</div>
+        <div class="vhint"><span class="d-only">This is the live design. Scroll and click inside it.</span><span class="m-only">Open it full screen to scroll and click around.</span></div>
       </div>
     </section>
 
@@ -38,14 +40,14 @@
   </div>
 
   <footer><div class="wrap">
-    <div class="fine" style="margin-top:0;border-top:0;padding-top:0"><span>© 2026 DevPixel Private Limited</span><span>info@devpixel.com</span></div>
+    <div class="fine" style="margin-top:0;border-top:0;padding-top:0"><span>© 2026 DevPixel Private Limited</span><span class="fine-l"><a href="#">Client login</a><a href="#">Admin login</a><span>info@devpixel.com</span></span></div>
   </div></footer>
 </div>
 
-<aside class="chat" aria-label="Pixie, the DevPixel assistant">
+<aside class="chat" aria-label="Pix.ai, the DevPixel assistant">
   <div class="ch-h">
     <img class="ch-logo" src="work/assets/Logo%20Final.svg" alt="">
-    <div class="t"><b>Pixie</b><span><i></i>Reading along with you</span></div>
+    <div class="t"><b>Pix.ai</b><span><i></i>Reading along with you</span></div>
     <div class="tools">
       <button class="ib" id="newChat" data-tip="New chat" aria-label="New chat"><i class="ph ph-note-pencil"></i></button>
       <button class="ib" id="fullBtn" data-tip="Full screen" aria-label="Full screen"><i class="ph ph-arrows-out-simple"></i></button>
@@ -67,7 +69,7 @@
     <form class="box" id="f">
       <textarea id="q" rows="1" placeholder="Ask about this project…"></textarea>
       <div class="bar2">
-        <span class="pctx" title="Pixie knows what you're looking at"><i class="ph ph-eye"></i><span id="pctx"></span></span>
+        <span class="pctx" title="Pix.ai knows what you're looking at"><i class="ph ph-eye"></i><span id="pctx"></span></span>
         <button class="send" id="send" aria-label="Send" disabled><i class="ph-bold ph-arrow-up"></i></button>
       </div>
     </form>
@@ -76,11 +78,13 @@
   </div>
 </aside>
 
-<button class="launch" id="launch" aria-label="Open Pixie">
+<button class="launch" id="launch" aria-label="Open Pix.ai">
   <span class="l-bloom" aria-hidden="true"></span>
   <span class="l-in">
     <img class="l-logo" src="work/assets/Logo%20Final.svg" alt="">
-    <span class="l-t">Ask Pixie</span>
+    <span class="l-t">Ask Pix.ai</span>
+    <span class="l-ctx" id="lCtx"><small><b>Pix.ai</b><span id="lName"></span></small><span class="l-note" id="lNote"></span></span>
+    <i class="ph ph-caret-up l-up" aria-hidden="true"></i>
   </span>
   <span class="l-rim" aria-hidden="true"></span>
 </button>
@@ -103,7 +107,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('.vtab'); if(b) 
 function setScreen(i){scr=i; const s=p.screens[i];
   $('vframe').src=s.src; $('vurl').textContent=s.url; $('vopen').href=s.src;
   document.querySelectorAll('.vtab').forEach((b,n)=>b.classList.toggle('on',n===i));
-  if(view==='project') DP.rerender();}
+  if(view==='project'){DP.rerender(); barNow();}}
 
 const card=x=>`<a class="card wk" href="project.html?p=${x}">
   <div class="wk-h"><div><h3 class="x">${P[x].name}</h3><span class="tag">${P[x].tag}</span></div><span class="wk-ic"><i class="ph ph-arrow-right"></i></span></div>
@@ -119,7 +123,9 @@ const moreView=()=>[`<div class="lvl">Keep exploring</div><h4>More in ${row.name
   <div class="plist">${sibs.map((x,n)=>`<button class="pitem" data-a="p:${x}"><span class="n">0${n+1}</span><span><b>${P[x].name}</b><small>${P[x].tag}</small></span>${ARROW}</button>`).join('')}</div>`,row.qs];
 function say(v){ if(v===view&&body.innerHTML) return; view=v;
   $('pctx').textContent=v==='project'?p.name:`More in ${row.name}`; $('step').textContent=`Work · ${row.name}`;
-  const [h,a]=v==='project'?projectView():moreView(); render(h,a);}
+  const [h,a]=v==='project'?projectView():moreView(); render(h,a); barNow();}
+/* phones: what the docked bar says. Tapping it opens the guide. */
+const barNow=()=>view==='project'?bar(p.name,`${p.screens[scr].look.length} things to look at in this screen`):bar(`More in ${row.name}`,row.note);
 
 window.DP={
   act(a){ if(a.startsWith('p:')){const x=a.slice(2); if(x===pid) scrollTo(0,0); else location.href=`project.html?p=${x}`;}
